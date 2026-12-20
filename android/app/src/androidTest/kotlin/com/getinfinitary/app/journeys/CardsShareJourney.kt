@@ -51,6 +51,7 @@ class CardsShareJourney : CardBodyJourney() {
         assertEquals(path, detail.text)
         appearances("share-sheet", By.res("share-sheet"), "the Share sheet")
         hideWord("group")
+        fail("Diagnostic stop after the first hidden word, so the job keeps its logs")
 
         inSheet("share-sheet", By.res("share-create"), "Create link").click()
         // Android's own share sheet comes up over the app with the link; dismissing it leaves the Share sheet as it was.
@@ -178,6 +179,7 @@ class CardsShareJourney : CardBodyJourney() {
      */
     private fun drawnSheet(): Rect? {
         val sheets = roots().mapNotNull { root -> find(root, "share-sheet")?.let { root to it } }
+        android.util.Log.i("ShareDiag", "wait: ${sheets.size} windows hold share-sheet, drawn ${sheets.map { find(it.first, "share-preview-drawn") != null }}, bounds ${sheets.map { Rect().also(it.second::getBoundsInScreen) }}")
         val (root, sheet) = sheets.singleOrNull() ?: return null
         if (find(root, "share-preview-drawn") == null) return null
         return Rect().also(sheet::getBoundsInScreen)
@@ -212,6 +214,14 @@ class CardsShareJourney : CardBodyJourney() {
         night(true)
         requireVisible(showing, "$why, in dark")
         picture("$name-dark")
+        val watch = Thread {
+            repeat(40) {
+                val sheets = runCatching { roots().mapNotNull { root -> find(root, "share-sheet")?.let { root to it } } }.getOrDefault(emptyList())
+                android.util.Log.i("ShareDiag", "$name after light: ${sheets.size} windows hold share-sheet, drawn ${sheets.map { find(it.first, "share-preview-drawn") != null }}, bounds ${sheets.map { Rect().also(it.second::getBoundsInScreen) }}")
+                Thread.sleep(100)
+            }
+        }
+        watch.start()
         night(false)
         requireVisible(showing, "$why, back in light")
     }
