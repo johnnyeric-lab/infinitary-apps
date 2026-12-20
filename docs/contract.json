@@ -34855,6 +34855,10 @@
                       "reviewed"
                     ]
                   },
+                  "confirmDiscard": {
+                    "type": "boolean",
+                    "const": true
+                  },
                   "passes": {
                     "type": "string",
                     "const": "checks"
@@ -36903,6 +36907,10 @@
                         "reviewed"
                       ]
                     },
+                    "confirmDiscard": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "passes": {
                       "type": "string",
                       "const": "checks"
@@ -37823,6 +37831,10 @@
                         "standard",
                         "reviewed"
                       ]
+                    },
+                    "confirmDiscard": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "passes": {
                       "type": "string",
@@ -43130,6 +43142,10 @@
                           "reviewed"
                         ]
                       },
+                      "confirmDiscard": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "passes": {
                         "type": "string",
                         "const": "checks"
@@ -44074,6 +44090,10 @@
                         "standard",
                         "reviewed"
                       ]
+                    },
+                    "confirmDiscard": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "passes": {
                       "type": "string",
@@ -46021,6 +46041,10 @@
                     "standard",
                     "reviewed"
                   ]
+                },
+                "confirmDiscard": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "passes": {
                   "type": "string",
@@ -175893,6 +175917,10 @@
                       "standard",
                       "reviewed"
                     ]
+                  },
+                  "confirmDiscard": {
+                    "type": "boolean",
+                    "const": true
                   },
                   "passes": {
                     "type": "string",
